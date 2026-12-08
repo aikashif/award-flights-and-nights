@@ -1,0 +1,222 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>Quant RM Spring 2024 Solutions</title><link rel="stylesheet" href="style.css">
+<style>.calc{font-family:"DejaVu Sans Mono",monospace;font-size:9.3pt;background:#fbfcfd;border:.6pt solid var(--line);padding:6pt 9pt;white-space:pre;margin:5pt 0 8pt;page-break-inside:avoid}.box{border:1pt solid var(--teal);padding:5pt 8pt;margin:6pt 0;background:#f0faf8}</style></head><body>
+<h1>Quantitative Research Methods — Exam Solutions</h1>
+<p class="sub">End-term Examination, Spring 2024 · DS-C-002 · PhD · 100 marks · 3 hours · Calculator allowed · Attempt all questions. Section A: 4 × 5 marks. Section B: 4 × 20 marks. Written as a student would write in the exam: theory in points, numericals with every step shown.</p>
+
+<h2 style="font-size:14pt;margin:10pt 0 0">Section A (4 × 5 = 20 marks)</h2>
+
+<!-- Q1 -->
+<div class="q">Q1. Explain: (a) Null &amp; alternative hypothesis (b) Type I &amp; Type II errors (c) Level of significance (d) Power of test (5 marks)</div>
+<p><b>(a) Null and alternative hypothesis.</b> A hypothesis is a testable statement about a population parameter. The <b>null hypothesis (H₀)</b> states that there is <i>no difference or no effect</i> (e.g. H₀: μ = 60,000). It is the hypothesis we test and try to reject. The <b>alternative hypothesis (H₁)</b> is what we accept if H₀ is rejected — that there is a difference or effect. It may be two-tailed (H₁: μ ≠ 60,000) or one-tailed (H₁: μ &gt; 60,000 or μ &lt; 60,000).</p>
+<p><b>(b) Type I and Type II errors.</b></p>
+<table><tr><th>Decision</th><th>H₀ true</th><th>H₀ false</th></tr>
+<tr><td>Reject H₀</td><td><b>Type I error</b> (α) — "false alarm"</td><td>Correct decision (power = 1 − β)</td></tr>
+<tr><td>Do not reject H₀</td><td>Correct decision (1 − α)</td><td><b>Type II error</b> (β) — "missed effect"</td></tr></table>
+<p>Example: a new drug is useless (H₀ true) but we conclude it works → Type I error; the drug works but we conclude it does not → Type II error. For a fixed sample size, reducing α increases β.</p>
+<p><b>(c) Level of significance (α).</b> The maximum probability of committing a Type I error that the researcher is willing to accept, fixed <i>before</i> the test — usually 5% (0.05) or 1% (0.01). At α = 5%, we reject H₀ if the result could occur by chance less than 5 times in 100. It sets the critical region (e.g. |Z| &gt; 1.96 for a two-tailed test at 5%).</p>
+<p><b>(d) Power of test.</b> Power = 1 − β = probability of correctly rejecting a false H₀, i.e. detecting a real effect. Power increases with larger sample size, larger true difference (effect size), higher α and lower variability. A power of 0.80 or more is usually desired.</p>
+
+<!-- Q2 -->
+<div class="q">Q2. Differentiate between collection of data through questionnaire and schedule methods. (5 marks)</div>
+<p>Both are lists of questions used to collect primary data. A <b>questionnaire</b> is filled in by the respondent; a <b>schedule</b> is filled in by a trained enumerator who asks the questions face-to-face.</p>
+<table><tr><th>Basis</th><th>Questionnaire</th><th>Schedule</th></tr>
+<tr><td>Who fills it</td><td>Respondent</td><td>Enumerator / interviewer</td></tr>
+<tr><td>Mode</td><td>Mail, e-mail, online</td><td>Personal interview</td></tr>
+<tr><td>Cost</td><td>Low — only printing/postage or online tools</td><td>High — enumerators must be hired and trained</td></tr>
+<tr><td>Response rate / non-response</td><td>Low; many forms not returned</td><td>High; non-response is low</td></tr>
+<tr><td>Literacy needed</td><td>Respondents must be literate</td><td>Works with illiterate respondents</td></tr>
+<tr><td>Identity of respondent</td><td>Not always known (anyone may fill it)</td><td>Known</td></tr>
+<tr><td>Clarification of questions</td><td>Not possible; answers may be incomplete</td><td>Enumerator explains; more complete, accurate data</td></tr>
+<tr><td>Coverage</td><td>Wide area, large sample quickly</td><td>Limited by field staff</td></tr>
+<tr><td>Personal contact / bias</td><td>No interviewer bias</td><td>Risk of interviewer bias; quality depends on enumerator</td></tr>
+<tr><td>Time</td><td>Slow (waiting for returns)</td><td>Faster collection in the field</td></tr></table>
+<p><b>Conclusion:</b> a questionnaire suits large, literate, scattered populations; a schedule suits surveys of less-literate populations where accuracy matters (e.g. NSSO surveys, Census).</p>
+
+<!-- Q3 -->
+<div class="q">Q3. Briefly describe the different steps involved in a research process. (5 marks)</div>
+<div class="dia">Formulate problem → Literature survey → Hypotheses → Research design → Sample design
+→ Data collection → Execution → Analysis → Hypothesis testing → Interpretation → Report</div>
+<ol><li><b>Formulating the research problem</b> — select a topic and state the problem precisely.</li>
+<li><b>Extensive literature survey</b> — review journals, books, reports to know what is known and find the gap.</li>
+<li><b>Developing working hypotheses</b> — tentative testable statements that guide the study.</li>
+<li><b>Preparing the research design</b> — the blueprint: exploratory, descriptive or experimental; methods; resources.</li>
+<li><b>Determining the sample design</b> — population, sampling frame, technique (random, stratified…) and sample size.</li>
+<li><b>Collecting the data</b> — primary (survey, interview, observation, experiment) or secondary.</li>
+<li><b>Execution of the project</b> — supervise fieldwork, ensure quality.</li>
+<li><b>Analysis of data</b> — editing, coding, tabulation, statistical analysis.</li>
+<li><b>Hypothesis testing</b> — apply tests (Z, t, χ², F) to accept or reject hypotheses.</li>
+<li><b>Generalisation and interpretation</b> — explain findings, link to theory.</li>
+<li><b>Preparation of the report</b> — present findings, conclusions and recommendations.</li></ol>
+<p>The process is cyclical: findings often lead to new problems (Kothari).</p>
+
+<!-- Q4 -->
+<div class="q">Q4. Give your understanding of a good research design. Is a single research design suitable in all research studies? If not, why? (5 marks)</div>
+<p><b>Research design</b> is "the arrangement of conditions for collection and analysis of data in a manner that aims to combine relevance to the research purpose with economy in procedure" (Selltiz et al.). It is the blueprint of the study — what, where, when, how much and by what means data will be collected and analysed.</p>
+<p><b>Features of a good research design:</b></p>
+<ul><li><b>Relevant to the objectives</b> and research questions.</li>
+<li><b>Minimises bias</b> and maximises reliability of data.</li>
+<li><b>Flexible</b> enough to consider different aspects (especially in exploratory studies).</li>
+<li><b>Economical</b> in time, money and effort.</li>
+<li><b>Minimises experimental error</b>; gives maximum information.</li>
+<li>Clear about sampling, data collection, analysis and ethics; yields <b>valid and generalisable</b> results.</li></ul>
+<p><b>Is one design suitable for all studies? No.</b> The design depends on the purpose of research:</p>
+<table><tr><th>Purpose</th><th>Suitable design</th><th>Key feature</th></tr>
+<tr><td>Exploratory (new problem, insights)</td><td>Flexible: literature survey, experience survey, case study</td><td>Flexibility</td></tr>
+<tr><td>Descriptive / diagnostic (describe characteristics, associations)</td><td>Survey, cross-sectional</td><td>Rigid, minimise bias</td></tr>
+<tr><td>Hypothesis-testing / causal</td><td>Experimental (before-after, control group, factorial)</td><td>Control of variables</td></tr></table>
+<p>Different questions, resources, time and nature of data (qualitative vs quantitative) require different designs; often mixed designs are used. Hence no single design fits all studies.</p>
+
+<h2 style="font-size:14pt;margin:16pt 0 0" class="break">Section B (4 × 20 = 80 marks)</h2>
+
+<!-- Q5 -->
+<div class="q">Q5. Small-car market research: n = 150, population mean μ = Rs 60,000, σ = Rs 5,000, sample mean x̄ = Rs 65,000. (a) Is the researcher using a two-tailed test? (b) What is the critical value of Z? (c) What decision can the researcher take on the distribution of mean income? (20 marks)</div>
+
+<h3>Step 1: Check the researcher's hypotheses (errors in the case)</h3>
+<p>The researcher wrote H₀: Mean = 65,000 and H₁: Mean = ±65,000. This is <b>incorrect</b>:</p>
+<ul><li>Hypotheses are always about the <b>population parameter</b>, not the sample statistic. The sample mean (65,000) is already known; we test whether the <b>population mean is 60,000</b>.</li>
+<li>"±" is not a valid alternative; it should be "≠".</li></ul>
+<div class="box"><b>Correct hypotheses:</b> H₀: μ = 60,000 (sample comes from a population with mean income Rs 60,000) &nbsp; vs &nbsp; H₁: μ ≠ 60,000</div>
+
+<h3>(a) Is the researcher using a two-tailed test?</h3>
+<p><b>Yes.</b> The researcher only wants to know whether the sample mean "could be equal" to the population mean — a difference in <b>either direction</b> (higher or lower) matters, and H₁ is of the form "not equal (≠)". Therefore it is a <b>two-tailed test</b>, with the rejection region split equally into both tails (2.5% in each tail at α = 5%).</p>
+
+<h3>(b) Critical value of Z</h3>
+<p>Large sample (n = 150 &gt; 30) and σ known → Z-test. No level of significance is given, so the standard α = 5% is used.</p>
+<div class="calc">Two-tailed test, α = 0.05  →  Z critical = ± 1.96
+(At α = 0.01 the critical value would be ± 2.58)</div>
+
+<h3>Step 2: Compute the test statistic (corrected arithmetic)</h3>
+<div class="calc">Z = (x̄ − μ) / (σ / √n)
+√n = √150 = 12.247
+Standard error SE = σ / √n = 5,000 / 12.247 = 408.25
+Z = (65,000 − 60,000) / 408.25 = 5,000 / 408.25 = 12.25</div>
+<p><i>Note:</i> the case shows "5,000/12.24 = 12.24", which is a mistake in the working — 5,000/12.24 is the standard error (≈ 408.5), and Z = 5,000/408.5 ≈ 12.24. The final Z value is about 12.25.</p>
+
+<h3>(c) Decision</h3>
+<div class="calc">|Z calculated| = 12.25  &gt;  Z critical = 1.96   (also &gt; 2.58 at 1%)
+→ Z lies in the rejection region → REJECT H₀</div>
+<p><b>Decision:</b> the null hypothesis that the population mean income is Rs 60,000 is rejected at the 5% (and even 1%) level. There <b>is</b> a highly significant difference between the sample mean (Rs 65,000) and the population mean (Rs 60,000).</p>
+<p>The researcher's conclusion that he "could not find any statistical difference" is <b>wrong</b> — when the calculated value is far greater than the critical value, the difference is significant, not insignificant.</p>
+<p><b>Interpretation of the distribution of mean income:</b> by the Central Limit Theorem, sample means from this population are normally distributed with mean 60,000 and SE 408.25. A sample mean of 65,000 is more than 12 standard errors above 60,000, which is practically impossible by chance (p &lt; 0.0001). So:</p>
+<ul><li>either the sample is <b>not representative</b> of the city's population (e.g. it over-represents higher-income car buyers — possible sampling bias), or</li>
+<li>the population mean income has <b>changed/risen</b> and the given figure of Rs 60,000 is outdated.</li></ul>
+<div class="calc">95% confidence interval for population mean from the sample:
+65,000 ± 1.96 × 408.25 = 65,000 ± 800  →  Rs 64,200 to Rs 65,800
+This interval does not contain 60,000 → confirms rejection of H₀.</div>
+<p><b>Business conclusion:</b> the respondents' buying capacity is significantly higher than the stated population average; the firm should check its sampling procedure before generalising, and if the sample is valid, the market for small cars has higher purchasing power than assumed.</p>
+
+<!-- Q6 -->
+<div class="q break">Q6. Describe, in brief, the layout of a research report, covering all relevant points. (20 marks)</div>
+<p>A research report is the final written communication of the research problem, methods, findings and conclusions. Its layout must be logical so that readers can follow and check the work. According to Kothari, the layout has three parts: <b>(A) preliminary pages, (B) main text, (C) end matter</b>.</p>
+
+<h3>A. Preliminary pages</h3>
+<ol><li><b>Title page</b> — title, name of researcher, degree/institution, supervisor, date.</li>
+<li><b>Certificate / declaration</b> — originality and supervisor's certificate (for theses).</li>
+<li><b>Letter of transmittal / authorisation</b> (for commissioned reports).</li>
+<li><b>Preface and acknowledgements</b> — thanks to supervisor, funders, participants.</li>
+<li><b>Table of contents</b>, <b>list of tables</b>, <b>list of figures</b>, <b>list of abbreviations</b>.</li>
+<li><b>Abstract / executive summary</b> — 200–300 words (or 1–2 pages for business reports): problem, objectives, method, key findings, conclusions.</li></ol>
+
+<h3>B. Main text</h3>
+<ol><li><b>Introduction</b> — background, statement of the problem, significance, objectives, research questions/hypotheses, scope, definitions of terms, limitations, chapter plan.</li>
+<li><b>Review of literature</b> — critical summary of earlier studies, theoretical framework, research gap.</li>
+<li><b>Research methodology</b> — research design, population and sample (size, technique), tools of data collection (questionnaire, schedule, interview), reliability and validity of tools, sources of data, statistical techniques, ethics.</li>
+<li><b>Data analysis and results</b> — tables, charts, statistical tests (with H₀, test statistic, critical value, decision), presented objective-wise.</li>
+<li><b>Discussion / interpretation</b> — meaning of results, comparison with earlier studies and theory.</li>
+<li><b>Summary, conclusions and recommendations</b> — key findings, conclusions linked to objectives, policy/managerial recommendations, limitations, scope for future research.</li></ol>
+
+<h3>C. End matter</h3>
+<ol><li><b>Bibliography / references</b> — in a standard style (APA, MLA, Chicago), all cited sources.</li>
+<li><b>Appendices</b> — questionnaire, schedules, raw data tables, technical details, permission letters, consent forms.</li>
+<li><b>Index</b> (for books/long reports) and <b>glossary</b>.</li></ol>
+
+<h3>Mechanics and qualities of a good report</h3>
+<ul><li>Clear, concise, objective language; logical sequence; consistent headings and numbering.</li>
+<li>Tables and charts numbered, titled, with sources; footnotes and citations used correctly.</li>
+<li>Accurate statistics and honest reporting of limitations; free of plagiarism.</li>
+<li>Appropriate size and attractive layout; proof-read.</li></ul>
+
+<h3>Types of reports</h3>
+<p><b>Technical report</b> (full detail of methods, for specialists) vs <b>popular report</b> (simple, findings-focused, for general readers/managers); oral presentation may accompany the written report.</p>
+<div class="dia">Report layout
+├── Preliminary: Title · Declaration · Acknowledgements · Contents · Lists · Abstract
+├── Main text:  Introduction → Literature review → Methodology → Analysis &amp; results
+│               → Discussion → Conclusions &amp; recommendations (limitations, future research)
+└── End matter: References · Appendices · Index/Glossary</div>
+<p><b>Conclusion:</b> a well-laid-out report enables readers to understand what was studied, how, what was found and what it means, and allows others to verify and build on the research.</p>
+
+<!-- Q7 -->
+<div class="q break">Q7. In a survey of 200 girls, 40% were intelligent, 30% had uneducated fathers, and 20% of the intelligent girls had educated fathers. Do these figures support the hypothesis that educated fathers have intelligent girls? Test at 5% level. (χ² for 1 df = 3.841) (20 marks)</div>
+
+<h3>Step 1: Convert percentages into numbers</h3>
+<div class="calc">Total girls N = 200
+Intelligent          = 40% of 200 = 80   →  Not intelligent = 120
+Uneducated fathers   = 30% of 200 = 60   →  Educated fathers = 140</div>
+<p><b>Check of the data:</b> if 20% of the 80 intelligent girls (16) had <i>educated</i> fathers, then 64 intelligent girls would have uneducated fathers — but only 60 girls in total have uneducated fathers. This gives a negative cell (60 − 64 = −4), which is impossible. Therefore the statement must mean that <b>20% of the intelligent girls had <u>uneducated</u> fathers</b> (the standard form of this problem). I solve on this basis:</p>
+<div class="calc">Intelligent girls with uneducated fathers = 20% of 80 = 16
+Intelligent girls with educated fathers   = 80 − 16  = 64</div>
+
+<h3>Step 2: Observed frequency (2 × 2 contingency table)</h3>
+<table><tr><th>Fathers \ Girls</th><th>Intelligent</th><th>Not intelligent</th><th>Total</th></tr>
+<tr><td>Educated</td><td>64</td><td>140 − 64 = 76</td><td>140</td></tr>
+<tr><td>Uneducated</td><td>16</td><td>60 − 16 = 44</td><td>60</td></tr>
+<tr><td><b>Total</b></td><td>80</td><td>120</td><td>200</td></tr></table>
+
+<h3>Step 3: Hypotheses</h3>
+<p><b>H₀:</b> Father's education and girls' intelligence are independent (no association).<br><b>H₁:</b> Father's education and girls' intelligence are associated (educated fathers have intelligent girls).</p>
+
+<h3>Step 4: Expected frequencies, E = (row total × column total) / N</h3>
+<div class="calc">E(Educated, Intelligent)       = 140 × 80 / 200  = 56
+E(Educated, Not intelligent)   = 140 × 120 / 200 = 84
+E(Uneducated, Intelligent)     = 60 × 80 / 200   = 24
+E(Uneducated, Not intelligent) = 60 × 120 / 200  = 36</div>
+
+<h3>Step 5: Compute χ²</h3>
+<table><tr><th>Cell</th><th>O</th><th>E</th><th>O − E</th><th>(O − E)²</th><th>(O − E)²/E</th></tr>
+<tr><td>Educated, Intelligent</td><td>64</td><td>56</td><td>8</td><td>64</td><td>1.143</td></tr>
+<tr><td>Educated, Not intelligent</td><td>76</td><td>84</td><td>−8</td><td>64</td><td>0.762</td></tr>
+<tr><td>Uneducated, Intelligent</td><td>16</td><td>24</td><td>−8</td><td>64</td><td>2.667</td></tr>
+<tr><td>Uneducated, Not intelligent</td><td>44</td><td>36</td><td>8</td><td>64</td><td>1.778</td></tr>
+<tr><td colspan="5"><b>χ² = Σ (O − E)²/E</b></td><td><b>6.349</b></td></tr></table>
+<div class="calc">Degrees of freedom = (r − 1)(c − 1) = (2 − 1)(2 − 1) = 1
+Table value χ²(0.05, 1 df) = 3.841
+(With Yates' correction: Σ(|O − E| − 0.5)²/E = 56.25 × 0.0992 = 5.58 — still &gt; 3.841)</div>
+
+<h3>Step 6: Decision and conclusion</h3>
+<div class="box">χ² calculated (6.35) &gt; χ² table (3.841) → <b>Reject H₀</b> at the 5% level.</div>
+<p>There is a significant association between fathers' education and girls' intelligence. The direction supports the hypothesis: <b>80%</b> of intelligent girls (64/80) have educated fathers, compared with <b>63%</b> (76/120) of girls who are not intelligent. Hence <b>the data support the hypothesis that educated fathers have intelligent girls.</b></p>
+<p class="ref">Note: association does not prove causation — other factors (family income, schooling) may explain both.</p>
+
+<!-- Q8 -->
+<div class="q break">Q8. Dr. Murthy claims the average IQ of JGU students is at most 110. Sample: n = 150, x̄ = 111.2, s = 7.2. Test the claim at α = 0.05. (20 marks)</div>
+
+<h3>Step 1: Hypotheses</h3>
+<p>The claim "at most 110" means μ ≤ 110. This contains equality, so it is the null hypothesis.</p>
+<div class="box"><b>H₀:</b> μ ≤ 110 (claim is true) &nbsp;&nbsp; <b>H₁:</b> μ &gt; 110 (average IQ exceeds 110) → <b>right-tailed test</b></div>
+
+<h3>Step 2: Choice of test</h3>
+<p>Large sample (n = 150 &gt; 30), so the sampling distribution of x̄ is approximately normal (Central Limit Theorem), and the sample SD can be used for σ. Use the <b>Z-test</b> for a single mean.</p>
+
+<h3>Step 3: Level of significance and critical value</h3>
+<div class="calc">α = 0.05, right-tailed  →  Z critical = 1.645
+Rejection region: Z &gt; 1.645</div>
+
+<h3>Step 4: Test statistic</h3>
+<div class="calc">Z = (x̄ − μ₀) / (s / √n)
+√150 = 12.247
+SE = 7.2 / 12.247 = 0.588
+Z = (111.2 − 110) / 0.588 = 1.2 / 0.588 = 2.04</div>
+
+<h3>Step 5: Decision</h3>
+<div class="box">Z calculated = 2.04 &gt; Z critical = 1.645 → Z falls in the rejection region → <b>Reject H₀</b></div>
+<p>(p-value = P(Z &gt; 2.04) ≈ 0.021 &lt; 0.05 — same decision.)</p>
+
+<h3>Step 6: Conclusion</h3>
+<p>At the 5% level of significance there is sufficient evidence that the average IQ of JGU students is <b>greater than 110</b>. Therefore <b>Dr. Murthy's claim that the average IQ is at most 110 is rejected</b>. (At the 1% level, Z = 2.04 &lt; 2.33, so the claim would not be rejected — the result is significant at 5% but not at 1%.)</p>
+<div class="dia">        Accept H₀ region            |  Reject H₀ (5%)
+  ──────────────────────────────────┼───────────────→ Z
+                                 1.645    2.04 ← calculated Z</div>
+
+<p class="ref"><b>Formulae used:</b> Z = (x̄ − μ)/(σ/√n); χ² = Σ(O − E)²/E, E = (RT × CT)/N, df = (r−1)(c−1); critical Z: two-tailed 1.96 (5%), 2.58 (1%); right-tailed 1.645 (5%), 2.33 (1%). References: Kothari &amp; Garg, <i>Research Methodology</i>; Levin &amp; Rubin, <i>Statistics for Management</i>.</p>
+</body></html>

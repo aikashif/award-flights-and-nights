@@ -1,0 +1,13 @@
+@page { size: A4; margin: 16mm 15mm 16mm 15mm; }
+:root{--ink:#1d2733;--muted:#5b6b7b;--teal:#0f766e;--line:#d6dde4;--soft:#f3f6f8;--amber:#b45309}
+body{font-family:Carlito,"Liberation Sans","DejaVu Sans",sans-serif;color:var(--ink);font-size:10.6pt;line-height:1.5;margin:0;background:#fff}
+h1{font-size:19pt;margin:0 0 2pt} .sub{color:var(--muted);margin:0 0 10pt;font-size:10pt}
+.q{background:var(--soft);border-left:3pt solid var(--teal);padding:6pt 9pt;margin:16pt 0 8pt;font-weight:700;page-break-after:avoid}
+.q span{display:block;font-weight:400;color:var(--muted);font-size:9.4pt;margin-top:2pt}
+h3{font-size:11.5pt;margin:10pt 0 3pt;color:var(--teal);page-break-after:avoid}
+p{margin:3pt 0 6pt;text-align:justify} ul,ol{margin:2pt 0 6pt 16pt;padding:0} li{margin:1.5pt 0}
+table{border-collapse:collapse;width:100%;margin:5pt 0 8pt;font-size:9.6pt;page-break-inside:avoid} th,td{border:.6pt solid var(--line);padding:3pt 5pt;vertical-align:top;text-align:left} th{background:var(--soft)}
+.dia{font-family:"DejaVu Sans Mono",monospace;font-size:8.8pt;background:#fbfcfd;border:.6pt dashed var(--line);padding:6pt 8pt;white-space:pre;margin:5pt 0 8pt;page-break-inside:avoid}
+.tip{border:.6pt solid #f2d7b0;background:#fff8ef;padding:5pt 8pt;font-size:9.4pt;margin:6pt 0;color:#7a4a12}
+.ref{font-size:9.2pt;color:var(--muted)} .wc{float:right;font-size:8.8pt;color:var(--muted);font-weight:400}
+.break{page-break-before:always}
