@@ -1,0 +1,191 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>Quant RM Fall 2024 Solutions</title><link rel="stylesheet" href="style.css">
+<style>.calc{font-family:"DejaVu Sans Mono",monospace;font-size:9.3pt;background:#fbfcfd;border:.6pt solid var(--line);padding:6pt 9pt;white-space:pre;margin:5pt 0 8pt;page-break-inside:avoid}.box{border:1pt solid var(--teal);padding:5pt 8pt;margin:6pt 0;background:#f0faf8}</style></head><body>
+<h1>Quantitative Research Methods (RM 2) — Exam Solutions</h1>
+<p class="sub">End-term Examination, Fall 2024 · DS-C-002 · PhD · 3 hours · Attempt all questions · Statistical tables provided. (The cover page says 30 marks, but the question marks add up to 100 — answer every question fully.) Written as a student would write in the exam: theory in points, numericals with every step shown.</p>
+
+<!-- Q1 -->
+<div class="q">Q1. Design a sample questionnaire with at least 10 questions pertaining to your research study and discuss the basis for scale classification. Also mention the possible bias you would encounter and the data collection method you would propose. (400 words; 5 + 3 + 2 = 10 marks)</div>
+<p><b>Research study:</b> "Financial literacy and investment behaviour of salaried professionals in Delhi NCR." <i>(Replace with your own topic in the exam.)</i></p>
+<h3>(a) Sample questionnaire (5 marks)</h3>
+<table><tr><th>No.</th><th>Question</th><th>Response format</th><th>Scale</th></tr>
+<tr><td>1</td><td>Gender</td><td>Male / Female / Other</td><td>Nominal</td></tr>
+<tr><td>2</td><td>Highest education</td><td>Graduate / Post-graduate / Professional / Doctorate</td><td>Ordinal</td></tr>
+<tr><td>3</td><td>Age (in completed years)</td><td>____ years</td><td>Ratio</td></tr>
+<tr><td>4</td><td>Monthly take-home income (₹)</td><td>____</td><td>Ratio</td></tr>
+<tr><td>5</td><td>Which of these do you invest in? (tick all)</td><td>FD / Mutual funds / Shares / Gold / PPF / Crypto</td><td>Nominal</td></tr>
+<tr><td>6</td><td>Rank your top three investment goals</td><td>Retirement, child education, house, wealth, tax saving</td><td>Ordinal</td></tr>
+<tr><td>7</td><td>"I understand how compound interest works."</td><td>1 Strongly disagree … 5 Strongly agree</td><td>Likert (interval)</td></tr>
+<tr><td>8</td><td>"I compare risk and return before investing."</td><td>1 – 5 Likert</td><td>Likert (interval)</td></tr>
+<tr><td>9</td><td>"I feel confident choosing a mutual fund on my own."</td><td>1 – 5 Likert</td><td>Likert (interval)</td></tr>
+<tr><td>10</td><td>Percentage of monthly income you save/invest</td><td>____ %</td><td>Ratio</td></tr>
+<tr><td>11</td><td>If you invest ₹100 at 10% a year, after 2 years you will have: (a) &lt;₹120 (b) ₹120 (c) &gt;₹120</td><td>Multiple choice (scored correct/incorrect)</td><td>Nominal → score</td></tr>
+<tr><td>12</td><td>Rate your risk tolerance</td><td>Very low … Very high (semantic differential, 1–7)</td><td>Interval</td></tr></table>
+
+<h3>(b) Basis for scale classification (3 marks)</h3>
+<p>Scales are classified by the <b>properties of the numbers</b> assigned (Stevens, 1946):</p>
+<table><tr><th>Scale</th><th>Property</th><th>Example (Q no.)</th><th>Permissible statistics</th></tr>
+<tr><td>Nominal</td><td>Identity / categories only</td><td>Q1, Q5</td><td>Frequency, mode, χ²</td></tr>
+<tr><td>Ordinal</td><td>Order (rank), unequal gaps</td><td>Q2, Q6</td><td>Median, percentiles, rank correlation</td></tr>
+<tr><td>Interval</td><td>Equal intervals, no true zero</td><td>Q7–Q9, Q12 (Likert treated as interval)</td><td>Mean, SD, correlation, t, ANOVA</td></tr>
+<tr><td>Ratio</td><td>Equal intervals + true zero</td><td>Q3, Q4, Q10</td><td>All statistics incl. ratios, CV</td></tr></table>
+<p>The scale chosen decides the statistical test — e.g. Q1 × Q5 by χ², Likert scores across income groups by ANOVA.</p>
+
+<h3>(c) Possible bias and data collection method (2 marks)</h3>
+<ul><li><b>Social desirability bias</b> — overstating savings and knowledge; <b>self-report/recall bias</b> on income; <b>acquiescence bias</b> on Likert items; <b>non-response bias</b> (busy professionals); <b>sampling bias</b> if only one company is surveyed.</li>
+<li><b>Remedies:</b> anonymity, objective knowledge questions (Q11), mixing positive and negative statements, reminders, stratified sampling by sector.</li>
+<li><b>Proposed method:</b> a structured <b>online questionnaire</b> (Google Forms) through employers and professional networks, with stratified random sampling by sector and income, after a <b>pilot test</b> on 30 respondents for clarity and reliability (Cronbach's α ≥ 0.7).</li></ul>
+
+<!-- Q2 -->
+<div class="q break">Q2. Explain: (a) Null &amp; alternative hypothesis (b) Type I &amp; Type II errors (c) Level of significance (d) Power of test (e) Probability value (5 × 2 = 10 marks)</div>
+<p><b>(a) Null and alternative hypothesis.</b> The <b>null hypothesis H₀</b> states that there is no difference or no effect (e.g. H₀: μ = 50, or the sex ratio is 50:50); it is the statement tested and possibly rejected. The <b>alternative hypothesis H₁</b> is accepted when H₀ is rejected; it may be two-tailed (μ ≠ 50) or one-tailed (μ &gt; 50 or μ &lt; 50).</p>
+<p><b>(b) Type I and Type II errors.</b></p>
+<table><tr><th>Decision</th><th>H₀ true</th><th>H₀ false</th></tr>
+<tr><td>Reject H₀</td><td><b>Type I error</b> (probability α)</td><td>Correct (power, 1 − β)</td></tr>
+<tr><td>Accept H₀</td><td>Correct (1 − α)</td><td><b>Type II error</b> (probability β)</td></tr></table>
+<p>Example: concluding that a training programme works when it does not (Type I); concluding it does not work when it actually does (Type II). For a fixed n, reducing α increases β.</p>
+<p><b>(c) Level of significance (α).</b> The maximum probability of a Type I error the researcher accepts, fixed before testing — commonly 5% or 1%. It determines the critical value and rejection region (e.g. ±1.96 for a two-tailed Z-test at 5%).</p>
+<p><b>(d) Power of test.</b> Power = 1 − β = probability of correctly rejecting a false H₀. It rises with sample size, effect size and α, and falls with greater variability. Researchers usually aim for power ≥ 0.80.</p>
+<p><b>(e) Probability value (p-value).</b> The probability of getting a test statistic as extreme as (or more extreme than) the observed one, <i>assuming H₀ is true</i>. Decision rule: <b>reject H₀ if p ≤ α</b>. A small p (e.g. 0.002) is strong evidence against H₀; a large p (e.g. 0.30) means the data are consistent with H₀. The p-value is not the probability that H₀ is true.</p>
+
+<!-- Q3 -->
+<div class="q break">Q3. Sampling scenarios for the 25,000-employee company (sample 2,500). Identify stratified random, random, stage, purposive and convenience sampling, with justification. (10 marks)</div>
+<table><tr><th>Scenario</th><th>Sampling method</th><th>Justification</th></tr>
+<tr><td><b>1</b> — 5 of 11 factories randomly chosen → 5 departments randomly chosen in each → 100 people interviewed per department (5 × 5 × 100 = 2,500)</td><td><b>(c) Stage (multi-stage) sampling</b></td><td>Selection happens in successive stages — first factories (primary units), then departments (secondary units), then employees. Random selection at each stage; economical for a population spread across countries.</td></tr>
+<tr><td><b>2</b> — 10% of staff chosen from each grade in each factory (10% × 25,000 = 2,500)</td><td><b>(a) Stratified random sampling</b></td><td>The population is divided into homogeneous strata (grade within factory) and a sample is drawn from every stratum in proportion to its size (proportionate allocation). Ensures every grade and factory is represented.</td></tr>
+<tr><td><b>3</b> — sample chosen to ensure even gender distribution and balance of grade, age, seniority, service</td><td><b>(d) Purposive (judgement) sampling</b></td><td>Units are chosen deliberately by the researcher's judgement to match set characteristics; selection is not random (quota-type), so probability of selection is unknown.</td></tr>
+<tr><td><b>4</b> — computer program randomly selects 2,500 names from the central list of all employees</td><td><b>(b) Simple random sampling</b></td><td>A complete sampling frame exists, and every employee has an equal and known chance (2,500/25,000 = 10%) of selection.</td></tr>
+<tr><td><b>5</b> — web questionnaire e-mailed to all; site closed after the first 2,500 responses</td><td><b>(e) Convenience (self-selection) sampling</b></td><td>The sample is whoever responds first and is easiest to reach — volunteers with internet access and interest; non-random and likely biased (e.g. more motivated or IT-savvy staff).</td></tr></table>
+<p><b>Comment:</b> Scenarios 1, 2 and 4 are probability samples (results can be generalised with known error); Scenarios 3 and 5 are non-probability samples. For the Board's purpose, Scenario 2 (stratified random) is most representative because attitudes may differ by grade and country.</p>
+
+<!-- Q4 -->
+<div class="q break">Q4. As a research consultant to the Government of India, which research design would you use to study the effectiveness of a primary education policy, and why? (10 marks)</div>
+<h3>Recommended design: quasi-experimental (difference-in-differences) design within a mixed-methods evaluation</h3>
+<p><b>Why not a true experiment?</b> A randomised controlled trial is the strongest design for causal effects, but a government cannot usually randomly deny a national education policy to some children — it is ethically and politically difficult, and the policy may already be in place.</p>
+<p><b>Quasi-experimental design.</b> Compare a <b>treatment group</b> (districts/schools where the policy was implemented, e.g. a foundational literacy scheme) with a <b>comparison group</b> (similar districts where it was not yet implemented), <b>before and after</b> the policy.</p>
+<div class="calc">                 Before        After        Change
+Treatment group    Y_T1          Y_T2        Y_T2 − Y_T1
+Comparison group   Y_C1          Y_C2        Y_C2 − Y_C1
+Policy effect (DiD) = (Y_T2 − Y_T1) − (Y_C2 − Y_C1)</div>
+<ul><li><b>Outcome indicators:</b> enrolment, attendance, dropout rate, learning outcomes (reading and arithmetic scores, e.g. ASER/NAS data), teacher attendance.</li>
+<li><b>Data:</b> secondary data (UDISE+, NAS, ASER) plus primary surveys of schools, students and parents.</li>
+<li><b>Sampling:</b> multi-stage stratified random sampling — states → districts → schools → students.</li>
+<li><b>Analysis:</b> difference-in-differences regression controlling for income, infrastructure and region; t-tests/ANOVA for group comparisons.</li>
+<li><b>Qualitative component (explanatory sequential):</b> interviews with teachers and officials, and focus groups with parents to explain <i>why</i> the policy worked or failed (implementation gaps, funding, training).</li></ul>
+<p><b>Why this design?</b> (1) it gives credible <b>causal</b> evidence without unethical randomisation; (2) the comparison group controls for general trends; (3) the before–after measure controls for pre-existing differences; (4) mixed methods give both <b>impact numbers</b> and <b>reasons</b>, which the boss needs to propose specific policy changes; (5) it uses existing government data, so it is economical.</p>
+<p><b>Alternatives:</b> a longitudinal (panel) design to track the same cohort; a descriptive cross-sectional survey only shows current status and cannot prove effectiveness. <b>Limitations:</b> groups may differ in unobserved ways — addressed by matching (propensity scores) and checking parallel pre-trends.</p>
+
+<!-- Q5 -->
+<div class="q break">Q5. Out of 3,232 births, 1,705 were boys. Do these figures confirm the hypothesis that the sex ratio is 50 : 50? Test at 5% level. (10 marks)</div>
+<h3>Step 1: Hypotheses</h3>
+<div class="box">H₀: P = 0.5 (sex ratio is 50 : 50) &nbsp;&nbsp; H₁: P ≠ 0.5 → <b>two-tailed test</b></div>
+<h3>Step 2: Given data and sample proportion</h3>
+<div class="calc">n = 3,232     boys x = 1,705     girls = 3,232 − 1,705 = 1,527
+p̂ = 1,705 / 3,232 = 0.5275
+P₀ = 0.5,  Q₀ = 0.5</div>
+<h3>Step 3: Standard error and test statistic (large sample → Z-test for proportion)</h3>
+<div class="calc">SE = √(P₀Q₀ / n) = √(0.5 × 0.5 / 3,232) = √0.00007735 = 0.00879
+Z = (p̂ − P₀) / SE = (0.5275 − 0.5) / 0.00879 = 0.0275 / 0.00879 = 3.13
+
+(Same using numbers: expected boys = nP = 1,616;  SD = √(nPQ) = √808 = 28.43
+ Z = (1,705 − 1,616) / 28.43 = 89 / 28.43 = 3.13)</div>
+<h3>Step 4: Critical value and decision</h3>
+<div class="calc">α = 0.05, two-tailed → Z critical = ±1.96
+|Z| = 3.13 &gt; 1.96 → REJECT H₀       (p-value ≈ 0.002)</div>
+<h3>Conclusion</h3>
+<p>The proportion of boys (52.75%) differs significantly from 50%. The figures do <b>not</b> confirm the hypothesis that the sex ratio is 50 : 50; male births are significantly more than female births in this population.</p>
+
+<!-- Q6 -->
+<div class="q">Q6. Chi-square test of independence between training and performance (200 workers) at 5% level. (15 marks)</div>
+<h3>Step 1: Hypotheses</h3>
+<div class="box">H₀: Training and performance are independent (training has no effect on performance)<br>H₁: Training and performance are associated</div>
+<h3>Step 2: Observed frequencies (O)</h3>
+<table><tr><th></th><th>Good</th><th>Not good</th><th>Total</th></tr>
+<tr><td>Trained</td><td>100</td><td>50</td><td>150</td></tr>
+<tr><td>Untrained</td><td>20</td><td>30</td><td>50</td></tr>
+<tr><td><b>Total</b></td><td>120</td><td>80</td><td>200</td></tr></table>
+<h3>Step 3: Expected frequencies, E = (RT × CT) / N</h3>
+<div class="calc">E(Trained, Good)       = 150 × 120 / 200 = 90
+E(Trained, Not good)   = 150 × 80 / 200  = 60
+E(Untrained, Good)     = 50 × 120 / 200  = 30
+E(Untrained, Not good) = 50 × 80 / 200   = 20</div>
+<h3>Step 4: Compute χ²</h3>
+<table><tr><th>Cell</th><th>O</th><th>E</th><th>O − E</th><th>(O − E)²</th><th>(O − E)²/E</th></tr>
+<tr><td>Trained, Good</td><td>100</td><td>90</td><td>10</td><td>100</td><td>1.111</td></tr>
+<tr><td>Trained, Not good</td><td>50</td><td>60</td><td>−10</td><td>100</td><td>1.667</td></tr>
+<tr><td>Untrained, Good</td><td>20</td><td>30</td><td>−10</td><td>100</td><td>3.333</td></tr>
+<tr><td>Untrained, Not good</td><td>30</td><td>20</td><td>10</td><td>100</td><td>5.000</td></tr>
+<tr><td colspan="5"><b>χ² = Σ (O − E)²/E</b></td><td><b>11.11</b></td></tr></table>
+<h3>Step 5: Degrees of freedom, table value, decision</h3>
+<div class="calc">df = (r − 1)(c − 1) = (2 − 1)(2 − 1) = 1
+χ² table (5%, 1 df) = 3.841
+χ² calculated = 11.11 &gt; 3.841 → REJECT H₀
+(With Yates' correction: Σ(|O − E| − 0.5)²/E = 10.03, still &gt; 3.841)</div>
+<h3>Conclusion</h3>
+<p>Training and performance are <b>not independent</b>; there is a significant association. 100/150 = <b>66.7%</b> of trained workers perform well compared with only 20/50 = <b>40%</b> of untrained workers. Hence the training is associated with better performance, and the industry should continue/extend the training programme.</p>
+
+<!-- Q7 -->
+<div class="q break">Q7. Memory capacity of 9 students before and after training. Was the training effective at 5% level? (15 marks)</div>
+<h3>Step 1: Choice of test</h3>
+<p>The same 9 students are measured twice, so the samples are <b>dependent (paired)</b>. Use the <b>paired t-test</b> on the differences d = After − Before.</p>
+<h3>Step 2: Hypotheses</h3>
+<div class="box">H₀: μ_d = 0 (training not effective) &nbsp;&nbsp; H₁: μ_d &gt; 0 (memory increased) → <b>one-tailed (right) test</b></div>
+<h3>Step 3: Calculations</h3>
+<table><tr><th>Student</th><th>Before</th><th>After</th><th>d = A − B</th><th>d²</th></tr>
+<tr><td>1</td><td>10</td><td>12</td><td>2</td><td>4</td></tr>
+<tr><td>2</td><td>15</td><td>17</td><td>2</td><td>4</td></tr>
+<tr><td>3</td><td>9</td><td>8</td><td>−1</td><td>1</td></tr>
+<tr><td>4</td><td>3</td><td>5</td><td>2</td><td>4</td></tr>
+<tr><td>5</td><td>7</td><td>6</td><td>−1</td><td>1</td></tr>
+<tr><td>6</td><td>12</td><td>11</td><td>−1</td><td>1</td></tr>
+<tr><td>7</td><td>16</td><td>18</td><td>2</td><td>4</td></tr>
+<tr><td>8</td><td>17</td><td>20</td><td>3</td><td>9</td></tr>
+<tr><td>9</td><td>4</td><td>3</td><td>−1</td><td>1</td></tr>
+<tr><td colspan="3"><b>Total</b></td><td><b>Σd = 7</b></td><td><b>Σd² = 29</b></td></tr></table>
+<div class="calc">d̄ = Σd / n = 7 / 9 = 0.778
+s_d = √[ (Σd² − (Σd)²/n) / (n − 1) ] = √[ (29 − 49/9) / 8 ] = √[ (29 − 5.444) / 8 ]
+    = √(23.556 / 8) = √2.944 = 1.716
+SE = s_d / √n = 1.716 / 3 = 0.572
+t = d̄ / SE = 0.778 / 0.572 = 1.36</div>
+<h3>Step 4: Critical value and decision</h3>
+<div class="calc">df = n − 1 = 8;  t table (5%, one-tailed, 8 df) = 1.860
+t calculated = 1.36 &lt; 1.860 → DO NOT REJECT H₀
+(Even two-tailed, t(0.025, 8) = 2.306 → same decision)</div>
+<h3>Conclusion</h3>
+<p>The average gain of 0.78 points is <b>not statistically significant</b>. Five students improved but four declined slightly, so the change may be due to chance. At the 5% level, there is no evidence that the training was effective in increasing memory capacity.</p>
+
+<!-- Q8 -->
+<div class="q break">Q8. ANOVA for per-acre production of three wheat varieties (A, B, C), each on 4 plots. Are variety differences significant? (20 marks)</div>
+<h3>Step 1: Hypotheses</h3>
+<div class="box">H₀: μ_A = μ_B = μ_C (no difference among varieties) &nbsp;&nbsp; H₁: at least one variety mean differs</div>
+<h3>Step 2: Data, totals and means</h3>
+<table><tr><th>Plot</th><th>A</th><th>B</th><th>C</th></tr>
+<tr><td>1</td><td>6</td><td>5</td><td>5</td></tr>
+<tr><td>2</td><td>7</td><td>5</td><td>4</td></tr>
+<tr><td>3</td><td>3</td><td>3</td><td>3</td></tr>
+<tr><td>4</td><td>8</td><td>7</td><td>4</td></tr>
+<tr><td><b>Total (Tᵢ)</b></td><td>24</td><td>20</td><td>16</td></tr>
+<tr><td><b>Mean</b></td><td>6</td><td>5</td><td>4</td></tr>
+<tr><td><b>ΣX²</b></td><td>158</td><td>108</td><td>66</td></tr></table>
+<div class="calc">k = 3 varieties,  n = 4 per variety,  N = 12
+Grand total T = 24 + 20 + 16 = 60;   grand mean = 60 / 12 = 5
+Correction factor CF = T² / N = 60² / 12 = 3,600 / 12 = 300</div>
+<h3>Step 3: Sums of squares (short-cut method)</h3>
+<div class="calc">Total SS   = ΣX² − CF = (158 + 108 + 66) − 300 = 332 − 300 = 32
+Between SS = Σ(Tᵢ² / n) − CF = (24² + 20² + 16²)/4 − 300
+           = (576 + 400 + 256)/4 − 300 = 1,232/4 − 300 = 308 − 300 = 8
+Within SS  = Total SS − Between SS = 32 − 8 = 24
+
+(Check by deviations: Between = 4[(6−5)² + (5−5)² + (4−5)²] = 4 × 2 = 8)</div>
+<h3>Step 4: ANOVA table</h3>
+<table><tr><th>Source of variation</th><th>SS</th><th>df</th><th>MS = SS/df</th><th>F ratio</th><th>F table (5%)</th></tr>
+<tr><td>Between varieties</td><td>8</td><td>k − 1 = 2</td><td>8/2 = 4.00</td><td rowspan="2">4.00 / 2.67 = <b>1.50</b></td><td rowspan="2">F(2, 9) = <b>4.26</b></td></tr>
+<tr><td>Within varieties (error)</td><td>24</td><td>N − k = 9</td><td>24/9 = 2.67</td></tr>
+<tr><td><b>Total</b></td><td>32</td><td>N − 1 = 11</td><td></td><td></td><td></td></tr></table>
+<h3>Step 5: Decision and conclusion</h3>
+<div class="box">F calculated = 1.50 &lt; F table (2, 9) at 5% = 4.26 → <b>Do not reject H₀</b></div>
+<p>The differences in mean production (A = 6, B = 5, C = 4 per acre) are <b>not significant</b>; they can be attributed to chance (plot-to-plot variation). The three varieties of wheat do not differ significantly in yield.</p>
+<p class="ref">Assumptions: plots assigned independently, yields normally distributed with equal variances in the three groups (one-way ANOVA, completely randomised design).</p>
+
+<p class="ref"><b>Formulae used:</b> Z = (p̂ − P)/√(PQ/n); χ² = Σ(O − E)²/E, E = RT × CT / N, df = (r−1)(c−1); paired t = d̄/(s_d/√n), df = n − 1; ANOVA: CF = T²/N, SST = ΣX² − CF, SSB = ΣTᵢ²/nᵢ − CF, SSW = SST − SSB, F = MSB/MSW. Table values: Z 1.96 (5%, two-tailed); χ²(1, 5%) = 3.841; t(8, 5% one-tailed) = 1.860; F(2, 9, 5%) = 4.26.</p>
+</body></html>
